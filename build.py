@@ -22,6 +22,9 @@ LEGAL_REF = {"EULA.md": "eula", "PRIVACY.md": "privacy", "TERMS_OF_SALE.md": "te
 # the logo next to the name (header, footer, 404): assets/logo.svg, inlined. Replace that file to change it
 # (square viewBox; the favicon is assets/favicon.svg).
 MARK = (HERE / "assets" / "logo.svg").read_text(encoding="utf-8").strip().replace("<svg ", '<svg aria-hidden="true" ', 1)
+# the wordmark after it ("ziptie" in Mattone Black, outlined): assets/wordmark.svg, inlined; currentColor = the text colour
+WORD = (HERE / "assets" / "wordmark.svg").read_text(encoding="utf-8").strip().replace("<svg ", '<svg class="word" aria-hidden="true" ', 1)
+BRAND = MARK + WORD
 esc = html.escape
 
 
@@ -413,11 +416,11 @@ class Site:
         buy = '<a class="btn buy sm" href="%sindex.html#buy">Buy<span class="hp">&nbsp;· from %s</span></a>' % (
             root, esc(self.cfg.get("price_from") or self.cfg["price"]))
         return ('<header class="head"><div class="wrap">'
-                '<a class="mark" href="%s" aria-label="ziptie, home">%s ziptie</a>'
+                '<a class="mark" href="%s" aria-label="ziptie, home">%s</a>'
                 '<nav class="nav" aria-label="Main">%s</nav><span class="spacer"></span>%s'
                 '<details class="menu"><summary aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">'
                 '<path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary>'
-                '<div class="sheet">%s</div></details></div></header>') % (root or "./", MARK, navhtml, buy, sheet)
+                '<div class="sheet">%s</div></details></div></header>') % (root or "./", BRAND, navhtml, buy, sheet)
 
     def foot(self, root):
         c = self.cfg
@@ -426,7 +429,7 @@ class Site:
         portal = ('<li><a href="%s" rel="noopener">Customer portal</a></li>' % esc(c["portal_url"])) if c.get("portal_url") else ""
         buy = '<li><a href="%sindex.html#buy">Buy</a></li>' % root
         return ('<footer class="foot"><div class="wrap">'
-                '<div class="about"><a class="mark" href="%(r)s%(home)s">%(m)s ziptie</a>'
+                '<div class="about"><a class="mark" href="%(r)s%(home)s" aria-label="ziptie">%(m)s</a>'
                 '<p class="small">Built and played live by %(o)s, Paris.</p></div>'
                 '<div><h3>Product</h3><ul><li><a href="%(r)sguide/">Guide</a></li><li><a href="%(r)schangelog/">Changelog</a></li>'
                 '<li><a href="%(r)sindex.html#requirements">Requirements</a></li>%(buy)s</ul></div>'
@@ -434,7 +437,7 @@ class Site:
                 '<li><a href="%(r)sterms/">Terms of sale</a></li></ul></div>'
                 '<div><h3>Support</h3><ul><li><a href="%(r)ssupport/">Support</a></li><li>%(mail)s</li>%(portal)s</ul></div>'
                 '<p class="legal">TouchDesigner is a product of Derivative Inc.; this product is independent of it. © 2026 %(o)s.</p>'
-                '</div></footer>') % dict(r=root, home="" if root else "./", m=MARK, o=esc(c["owner"]), buy=buy, mail=mail, portal=portal)
+                '</div></footer>') % dict(r=root, home="" if root else "./", m=BRAND, o=esc(c["owner"]), buy=buy, mail=mail, portal=portal)
 
     def page(self, rel, title, desc, body, current="", noindex=False, sitemap=True):
         depth = rel.count("/")
@@ -526,8 +529,8 @@ class Site:
         doc = ('<!doctype html>\n<html lang="en" data-theme="umber"><head><meta charset="utf-8">'
                '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
                '<title>Page not found · ziptie</title><link rel="stylesheet" href="%s/assets/site.css"></head><body>'
-               '<header class="head"><div class="wrap"><a class="mark" href="%s/">%s ziptie</a></div></header>%s</body></html>\n') % (
-            bp, bp, MARK, body)
+               '<header class="head"><div class="wrap"><a class="mark" href="%s/" aria-label="ziptie">%s</a></div></header>%s</body></html>\n') % (
+            bp, bp, BRAND, body)
         self.write("404.html", doc, sitemap=False)
 
     # ---- guide

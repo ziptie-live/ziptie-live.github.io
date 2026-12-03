@@ -93,6 +93,7 @@ code { color: var(--t-1); background: var(--bg-2); border: 1px solid var(--seam)
 .head .wrap { height: var(--head-h); display: flex; align-items: center; gap: 28px; }
 .mark { display: flex; align-items: center; gap: 10px; color: var(--t-1); text-decoration: none; font: 680 17px/1 var(--f-disp); letter-spacing: -.01em; white-space: nowrap; }
 .mark svg { width: 22px; height: 22px; flex: none; }
+.mark svg.word { width: 61px; height: 17px; }   /* wordmark.svg: 3.573 : 1 */
 .nav { display: flex; gap: 24px; }
 .nav a { color: var(--t-2); text-decoration: none; font-size: 15px; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--t-1); }
@@ -340,5 +341,6 @@ code { color: var(--t-1); background: var(--bg-2); border: 1px solid var(--seam)
 @media (max-width: 380px) {
   .head .wrap { gap: 6px; }
   .mark { font-size: 16px; gap: 7px; }
+  .mark svg.word { width: 54px; height: 15px; }
   .head .btn.sm { padding: 0 9px; font-size: 14px; }
 }
