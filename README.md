@@ -17,8 +17,8 @@ Design: the approved mock `docs/mocks/site.html` of the product repo (DESIGN §4
 thanks/`, `index.html`, `404.html`): never edit those by hand. Sources, read only: `docs/GUIDE.md`, `CHANGELOG.md`,
 `docs/legal/{EULA,PRIVACY,TERMS_OF_SALE}.md` of the product repo. Author notes (DRAFT banner, `[CHECK ...]`,
 `[DECIDE ...]`, drafting notes) are stripped from the legal pages; the remaining `[PLACEHOLDERS]` show with a dashed
-underline until filled in the source. `legal_draft: true` shows the "being checked by a lawyer" note: set it to `false`
-only with the lawyer's written OK (DESIGN §4 G4). `guide_skip` leaves guide sections out (7 = internal open points).
+underline until filled in the source. `legal_draft: true` shows the "not in force yet" note: set it to `false`
+when sales start (no lawyer review: Matteo 2026-12-04). `guide_skip` leaves guide sections out (7 = internal open points).
 
 ## Polar
 - Checkout success URL of the paid and the trial product: `<site URL>/thanks/`.

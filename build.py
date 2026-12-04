@@ -660,7 +660,7 @@ class Site:
                 '<li><a href="@@R@@%s/"%s>%s</a></li>' % (k, ' aria-current="page"' if k == key else "", l) for k, _, _, l in LEGAL)]
             draft = ""
             if self.cfg.get("legal_draft", True):
-                draft = ('<div class="draft"><b>Draft.</b> This text is being checked by a lawyer and is not in force yet. '
+                draft = ('<div class="draft"><b>Draft.</b> Not in force yet: it applies from the start of sales. '
                          'Parts marked <span class="ph">[like this]</span> are still to be filled in.</div>')
             lead = "Version 1.0 · draft, not yet in force." if self.cfg.get("legal_draft", True) else "Version 1.0."
             short = ""
