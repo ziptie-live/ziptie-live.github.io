@@ -528,9 +528,10 @@ class Site:
                 '<p class="lead">This page does not exist. <a href="%s/">Back to the ziptie home page</a>.</p></article></main>') % bp
         doc = ('<!doctype html>\n<html lang="en" data-theme="umber"><head><meta charset="utf-8">'
                '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
-               '<title>Page not found · ziptie</title><link rel="stylesheet" href="%s/assets/site.css"></head><body>'
+               '<title>Page not found · ziptie</title><link rel="stylesheet" href="%s/assets/site.css">'
+               '<link rel="icon" href="%s/assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="%s/assets/favicon-32.png?v=2" sizes="32x32" type="image/png"></head><body>'
                '<header class="head"><div class="wrap"><a class="mark" href="%s/" aria-label="ziptie">%s</a></div></header>%s</body></html>\n') % (
-            bp, bp, BRAND, body)
+            bp, bp, bp, bp, BRAND, body)
         self.write("404.html", doc, sitemap=False)
 
     # ---- guide
