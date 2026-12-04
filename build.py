@@ -22,7 +22,7 @@ LEGAL_REF = {"EULA.md": "eula", "PRIVACY.md": "privacy", "TERMS_OF_SALE.md": "te
 # the logo next to the name (header, footer, 404): assets/logo.svg, inlined. Replace that file to change it
 # (square viewBox; the favicon is assets/favicon.svg).
 MARK = (HERE / "assets" / "logo.svg").read_text(encoding="utf-8").strip().replace("<svg ", '<svg aria-hidden="true" ', 1)
-# the wordmark after it ("ziptie" in Mattone Black, outlined): assets/wordmark.svg, inlined; currentColor = the text colour
+# the wordmark after it ("ziptie" in Pilowlava Atome, outlined, = ../logo/concepts/wordmark_pilowlava_atome.svg): assets/wordmark.svg, inlined; currentColor = the text colour
 WORD = (HERE / "assets" / "wordmark.svg").read_text(encoding="utf-8").strip().replace("<svg ", '<svg class="word" aria-hidden="true" ', 1)
 BRAND = MARK + WORD
 esc = html.escape
@@ -451,7 +451,7 @@ class Site:
                '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="theme-color" content="#0c0a09">\n'
                '<title>%(t)s</title>\n<meta name="description" content="%(d)s">\n'
                '<meta property="og:title" content="%(t)s"><meta property="og:description" content="%(d)s"><meta property="og:type" content="website">\n'
-               '%(robots)s%(canon)s<link rel="icon" href="%(r)sassets/favicon.svg" type="image/svg+xml">\n'
+               '%(robots)s%(canon)s<link rel="icon" href="%(r)sassets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="%(r)sassets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="%(r)sassets/apple-touch-icon.png?v=2">\n'
                '<link rel="stylesheet" href="%(r)sassets/site.css">\n</head>\n<body>\n'
                '<a class="skip" href="#main">Skip to content</a>\n%(head)s\n%(body)s\n%(foot)s\n</body>\n</html>\n') % dict(
             t=esc(title), d=esc(desc), robots=robots, canon=canon, r=root, head=self.head(root, current),

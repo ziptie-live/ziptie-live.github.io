@@ -41,6 +41,7 @@ for p, h in pages.items():
         if u.scheme:
             continue  # mailto:
         path, frag = urldefrag(url)
+        path = path.split('?')[0]  # cache-busting query (favicon ?v=2)
         t = (p.parent / unquote(path)) if path else p
         if path.startswith("/") and p.name != "404.html":
             bad.append("%s: absolute path %s (breaks on a project site)" % (p.relative_to(ROOT), url)); continue

@@ -26,4 +26,4 @@ only with the lawyer's written OK (DESIGN §4 G4). `guide_skip` leaves guide sec
   `portal_url` = customer portal (same as `portal_url` in the product's `core/license.json`).
 
 ## Credits
-Font Archivo (SIL Open Font License 1.1), self-hosted in `assets/fonts/`. Colours = the product's own tokens.
+Font Archivo (SIL Open Font License 1.1), self-hosted in `assets/fonts/`. Wordmark: Pilowlava Atome (Velvetyne, SIL OFL 1.1), outlined in `assets/wordmark.svg`. Colours = the product's own tokens.
