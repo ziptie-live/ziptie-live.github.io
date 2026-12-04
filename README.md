@@ -26,4 +26,4 @@ when sales start (no lawyer review: Matteo 2026-12-04). `guide_skip` leaves guid
   `portal_url` = customer portal (same as `portal_url` in the product's `core/license.json`).
 
 ## Credits
-Font Archivo (SIL Open Font License 1.1), self-hosted in `assets/fonts/`. Wordmark: Pilowlava Atome (Velvetyne, SIL OFL 1.1), outlined in `assets/wordmark.svg`. Colours = the product's own tokens.
+Font Archivo (SIL Open Font License 1.1), self-hosted in `assets/fonts/` with its licence `assets/fonts/OFL.txt` (required when the font files are served). Wordmark: Pilowlava Atome (Velvetyne, SIL OFL 1.1), outlined in `assets/wordmark.svg`. Colours = the product's own tokens.
