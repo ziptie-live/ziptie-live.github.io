@@ -20,7 +20,7 @@
  "price_from": "€40",
  "trial_days": 14,
  "grace_days": 30,
- "legal_draft": true,
+ "legal_draft": false,
  "guide_skip": [],
  "_notes": {
   "buy_url": "Polar checkout link of the FULL product (€60, all parts). Set the checkout's success URL to <site>/thanks/.",
@@ -48,5 +48,6 @@
  "packs_soon": [
   "lights",
   "full"
- ]
+ ],
+ "og_image": "assets/media/og_image.jpg"
 }

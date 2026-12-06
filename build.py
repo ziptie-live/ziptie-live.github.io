@@ -447,14 +447,24 @@ class Site:
         if c.get("site_url"):
             canon = '<link rel="canonical" href="%s/%s">' % (c["site_url"].rstrip("/"), rel.replace("index.html", ""))
         robots = '<meta name="robots" content="noindex">' if noindex else ""
+        social = ""                                         # link preview cards (audit 2026-12-06)
+        if c.get("site_url"):
+            base = c["site_url"].rstrip("/")
+            social = '<meta property="og:url" content="%s/%s"><meta property="og:site_name" content="ziptie">' % (
+                base, rel.replace("index.html", ""))
+            if c.get("og_image"):
+                social += ('<meta property="og:image" content="%s/%s"><meta property="og:image:width" content="1200">'
+                           '<meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
+                           % (base, c["og_image"]))
+            social += "\n"
         doc = ('<!doctype html>\n<html lang="en" data-theme="umber" data-accent="azure">\n<head>\n<meta charset="utf-8">\n'
                '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="theme-color" content="#0c0a09">\n'
                '<title>%(t)s</title>\n<meta name="description" content="%(d)s">\n'
                '<meta property="og:title" content="%(t)s"><meta property="og:description" content="%(d)s"><meta property="og:type" content="website">\n'
-               '%(robots)s%(canon)s<link rel="icon" href="%(r)sassets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="%(r)sassets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="%(r)sassets/apple-touch-icon.png?v=2">\n'
+               '%(social)s%(robots)s%(canon)s<link rel="icon" href="%(r)sassets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="%(r)sassets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="%(r)sassets/apple-touch-icon.png?v=2">\n'
                '<link rel="stylesheet" href="%(r)sassets/site.css">\n</head>\n<body>\n'
                '<a class="skip" href="#main">Skip to content</a>\n%(head)s\n%(body)s\n%(foot)s\n</body>\n</html>\n') % dict(
-            t=esc(title), d=esc(desc), robots=robots, canon=canon, r=root, head=self.head(root, current),
+            t=esc(title), d=esc(desc), social=social, robots=robots, canon=canon, r=root, head=self.head(root, current),
             body=body.replace("@@R@@", root), foot=self.foot(root))
         self.write(rel, doc, sitemap and not noindex)
 
@@ -501,7 +511,9 @@ class Site:
         rep = {"%%BUY_BTN%%": self.buy(), "%%BUY_BTN_PRICE%%": self.btn(c.get("buy_url"), "Buy on Polar", "buy"),
                "%%PACKS%%": self.packs(), "%%LIGHTS_ROW%%": self.lights_row(),
                "%%TRIAL_BTN%%": self.trial(), "%%VIDEO%%": video, "%%SCREENSHOT%%": shot,
-               "%%GRACE%%": str(c["grace_days"]), "%%PRICE%%": esc(c["price"]), "%%TRIAL_DAYS%%": str(c["trial_days"])}
+               "%%GRACE%%": str(c["grace_days"]), "%%PRICE%%": esc(c["price"]), "%%TRIAL_DAYS%%": str(c["trial_days"]),
+               "%%UPGRADE%%": " Own a pack and want both? Write to us for an upgrade code to Full (you pay the difference)."
+               if len(c.get("packs_on", [])) > 1 else ""}
         for k, val in rep.items():
             t = t.replace(k, val)
         self.page("index.html", "ziptie · play your TouchDesigner visuals live from one controller",
