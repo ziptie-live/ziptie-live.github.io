@@ -27,7 +27,7 @@ LEGAL_REF = {"EULA.md": "eula", "PRIVACY.md": "privacy", "TERMS_OF_SALE.md": "te
 # the logo next to the name (header, footer, 404): assets/logo.svg, inlined. Replace that file to change it
 # (square viewBox; the favicon is assets/favicon.svg).
 MARK = (HERE / "assets" / "logo.svg").read_text(encoding="utf-8").strip().replace("<svg ", '<svg aria-hidden="true" ', 1)
-# the wordmark after it ("ziptie" in Pilowlava Atome, outlined, = ../logo/concepts/wordmark_pilowlava_atome.svg): assets/wordmark.svg, inlined; currentColor = the text colour
+# the wordmark after it ("ziptie" in Pilowlava Atome, outlined, = ../brand/concepts/wordmark_pilowlava_atome.svg): assets/wordmark.svg, inlined; currentColor = the text colour
 WORD = (HERE / "assets" / "wordmark.svg").read_text(encoding="utf-8").strip().replace("<svg ", '<svg class="word" aria-hidden="true" ', 1)
 BRAND = MARK + WORD
 esc = html.escape
