@@ -9,7 +9,7 @@
 <meta property="og:title" content="ziptie · play your TouchDesigner visuals live from one controller"><meta property="og:description" content="ziptie: a show system for TouchDesigner. Scenes, effects and MIDI on one preview / program transport. From €40, perpetual licence, 14-day free trial."><meta property="og:type" content="website">
 <meta property="og:url" content="https://ziptie-live.github.io/"><meta property="og:site_name" content="ziptie"><meta property="og:image" content="https://ziptie-live.github.io/assets/media/og_image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ziptie-live.github.io/"><link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="assets/site.css?v=35be7c39">
+<link rel="stylesheet" href="assets/site.css?v=267c544d">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,12 +22,14 @@
       <p class="x-kick"><span class="x-dot pgm"></span>on air · ziptie for TouchDesigner 2025</p>
       <h1 id="h-hero" class="x-h">play your visuals live. one controller, the whole show.</h1>
     </div>
-    <div class="x-bleed"><video autoplay muted loop playsinline preload="metadata" poster="assets/media/hero_poster.jpg" src="assets/media/hero.mp4" aria-label="ziptie running in TouchDesigner: scenes, effects, banks and parameters, live"></video></div>
-    <div class="wrap x-under">
-      <p class="lead">A show system for TouchDesigner. Your scenes and effects stay nodes you open and edit; a preview / program
-        transport takes them to air, and MIDI Learn puts any of it on any knob.</p>
-      <div><div class="acts"><a class="btn buy" href="#buy">Buy · from €40</a><a class="btn " href="https://buy.polar.sh/polar_cl_mqNf4KJNM6JNfPQt6KQTy71zm9UeWYrdqAbTS3FO24c" rel="noopener">Try free for 14 days</a></div>
-        <p class="req">macOS and Windows · 2 computers per licence</p></div>
+    <div class="wrap x-stage">
+      <div class="x-bleed"><video autoplay muted loop playsinline preload="metadata" poster="assets/media/hero_poster.jpg" src="assets/media/hero.mp4" aria-label="ziptie running in TouchDesigner: scenes, effects, banks and parameters, live"></video></div>
+      <div class="x-side">
+        <p class="lead">A show system for TouchDesigner. Your scenes and effects stay nodes you open and edit; a preview / program
+          transport takes them to air, and MIDI Learn puts any of it on any knob.</p>
+        <div class="acts"><a class="btn buy" href="#buy">Buy · from €40</a><a class="btn " href="https://buy.polar.sh/polar_cl_mqNf4KJNM6JNfPQt6KQTy71zm9UeWYrdqAbTS3FO24c" rel="noopener">Try free for 14 days</a></div>
+        <p class="req">macOS and Windows · 2 computers per licence</p>
+      </div>
     </div>
   </section>
 
@@ -44,17 +46,20 @@
     <div class="wrap">
       <h2 id="h-what" class="x-h">three parts. one page.</h2>
       <p class="lead">Each part is one <code>.tox</code> in your project. Core first, then AV and MIDI. Lights comes later as its own pack.</p>
-      <div class="x-mapgrid">
-        <figure class="x-map">
-          <img src="assets/media/map.jpg" alt="The ziptie page, PERFORM: the whole screen" width="1600" height="1000" loading="lazy">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <path class="m core" fill-rule="evenodd" d="M0 0H100V100H0Z M0 0H100V4.38H0Z M0 97.18H100V100H0Z"/>
-            <path class="m av" fill-rule="evenodd" d="M0 0H100V100H0Z M0 4.59H77.74V96.97H0Z M77.87 4.59H100V41.33H77.87Z"/>
-            <path class="m midi" fill-rule="evenodd" d="M0 0H100V100H0Z M77.87 41.44H100V96.97H77.87Z"/>
-          </svg>
-          <span class="x-lab core" style="left:1%;top:5.5%">core</span>
-          <span class="x-lab av" style="left:1%;top:6%">av</span>
-          <span class="x-lab midi" style="left:79%;top:43%">midi</span>
+      <div class="x-mapgrid" data-parts>
+        <figure class="x-map" data-part="core">
+          <img class="core" src="assets/media/part_core.jpg" alt="Core: the PERFORM screen, top bar with tempo, lock and panic, status bar" width="1600" height="1001" loading="lazy">
+          <img class="av" src="assets/media/part_av.jpg" alt="AV: SETUP › Visuals, scene and effect tiles, next scene on preview, parameters" width="1600" height="1001" loading="lazy">
+          <img class="midi" src="assets/media/part_midi.jpg" alt="MIDI: the controller drawn live, MIDI links, LED palette" width="1600" height="1001" loading="lazy">
+          <i class="x-pos core" data-r="0.00,0.00,100.00,4.35" data-c="below">tempo · lock · panic · blackout</i>
+          <i class="x-pos core" data-r="0.00,97.17,100.00,2.83" data-c="">fps · gpu · ram, live</i>
+          <i class="x-pos av" data-r="0.00,8.71,49.97,44.07" data-c="">your scenes, cost in ms</i>
+          <i class="x-pos av" data-r="50.03,8.71,24.98,31.77" data-c="">next scene on preview</i>
+          <i class="x-pos av" data-r="50.03,40.59,49.97,56.37" data-c="r">parameters become controls</i>
+          <i class="x-pos midi" data-r="0.00,10.12,76.86,45.05" data-c="">your controller, drawn live</i>
+          <i class="x-pos midi" data-r="40.03,55.28,36.76,41.68" data-c="">learn: any control, any knob</i>
+          <i class="x-pos midi" data-r="76.92,10.12,23.14,45.05" data-c="r">led feedback</i>
+          <span class="x-spot" aria-hidden="true"><b></b></span>
         </figure>
         <ol class="x-parts">
           <li class="p core"><h3 class="x-h">core</h3><span class="mono">/project1/core</span>
@@ -173,6 +178,7 @@
     </div>
   </section>
 </main>
+<script src="assets/site.js?v=1c432e1f" defer></script>
 
 <footer class="foot"><div class="wrap"><div class="about"><a class="mark" href="./" aria-label="ziptie"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="4" width="9.5" height="5" rx="0.8" fill="currentColor"/><rect x="12.5" y="15" width="9.5" height="5" rx="0.8" fill="currentColor"/><path d="M11.5 6.5C18.5 6.5 5.5 17.5 12.5 17.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="word" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="50 -775 3972 791"><path fill="currentColor" d="M692 -193 366 -292C328 -303 330 -344 366 -359L605 -460C721 -509 778 -577 778 -638C778 -705 711 -760 585 -760H207C116 -760 44 -726 50 -638C55 -556 96 -519 154 -519C191 -519 236 -534 284 -563L542 -717C581 -741 615 -694 585 -664L100 -181C67 -148 54 -115 54 -85C54 -29 104 14 176 14C248 14 283 -62 283 -137V-205C283 -252 294 -266 312 -266C324 -266 340 -254 348 -246L542 -44C583 -1 636 16 671 16C739 16 772 -43 772 -95C772 -129 752 -172 692 -193ZM172 -594C156 -594 144 -606 144 -621C144 -636 156 -649 172 -649C187 -649 199 -636 199 -621C199 -606 187 -594 172 -594ZM654 -573C638 -573 626 -585 626 -600C626 -615 638 -628 654 -628C669 -628 681 -615 681 -600C681 -585 669 -573 654 -573ZM652 -77C636 -77 624 -89 624 -104C624 -119 636 -132 652 -132C667 -132 679 -119 679 -104C679 -89 667 -77 652 -77ZM168 -80C152 -80 140 -92 140 -107C140 -122 152 -135 168 -135C183 -135 195 -122 195 -107C195 -92 183 -80 168 -80ZM868 -538C868 -520 876 -506 901 -506H944C976 -506 994 -498 994 -475C994 -470 993 -464 991 -457L910 -161C883 -61 936 15 1050 15C1127 15 1207 -19 1200 -86C1194 -144 1145 -150 1103 -132L983 -80C964 -72 947 -89 947 -109C947 -119 952 -127 968 -145L1159 -363C1225 -439 1191 -524 1090 -512L1022 -504C1013 -503 996 -503 996 -520C996 -530 1002 -539 1015 -543L1125 -581C1173 -598 1207 -624 1207 -680C1207 -740 1158 -775 1107 -775C1078 -775 1049 -764 1028 -740L915 -610C890 -581 868 -554 868 -538ZM1093 -658C1077 -658 1065 -670 1065 -685C1065 -700 1077 -713 1093 -713C1108 -713 1120 -700 1120 -685C1120 -670 1108 -658 1093 -658ZM1084 -393C1068 -393 1056 -405 1056 -420C1056 -435 1068 -448 1084 -448C1099 -448 1111 -435 1111 -420C1111 -405 1099 -393 1084 -393ZM1717 -760H1513C1383 -760 1322 -677 1322 -565V-134C1322 -8 1385 15 1454 15C1531 15 1574 -15 1574 -85C1574 -134 1557 -172 1516 -219L1393 -357C1367 -386 1362 -430 1389 -460C1420 -494 1467 -492 1492 -460L1607 -309C1674 -221 1733 -186 1819 -186C1970 -186 2033 -299 2033 -449C2033 -652 1936 -760 1717 -760ZM1469 -553C1469 -574 1485 -584 1511 -595L1696 -671C1750 -693 1768 -688 1804 -637L1956 -419C2008 -345 1952 -281 1851 -332L1504 -508C1479 -521 1469 -536 1469 -553ZM1450 -83C1434 -83 1422 -95 1422 -110C1422 -125 1434 -138 1450 -138C1465 -138 1477 -125 1477 -110C1477 -95 1465 -83 1450 -83ZM1915 -582C1899 -582 1887 -594 1887 -609C1887 -624 1899 -637 1915 -637C1930 -637 1942 -624 1942 -609C1942 -594 1930 -582 1915 -582ZM1759 -260C1743 -260 1731 -272 1731 -287C1731 -302 1743 -315 1759 -315C1774 -315 1786 -302 1786 -287C1786 -272 1774 -260 1759 -260ZM1431 -615C1415 -615 1403 -627 1403 -642C1403 -657 1415 -670 1431 -670C1446 -670 1458 -657 1458 -642C1458 -627 1446 -615 1431 -615ZM2605 -171 2444 -639C2424 -696 2434 -719 2461 -719C2470 -719 2481 -714 2491 -703L2603 -578C2695 -476 2843 -534 2843 -649C2843 -700 2810 -760 2706 -760H2364C2183 -760 2073 -660 2073 -521C2073 -459 2121 -404 2185 -402C2276 -399 2305 -465 2305 -603V-647C2305 -691 2315 -724 2349 -724C2376 -724 2387 -698 2388 -635L2399 -146C2401 -40 2421 15 2517 15C2624 15 2646 -62 2605 -171ZM2518 -92C2502 -92 2490 -104 2490 -119C2490 -134 2502 -147 2518 -147C2533 -147 2545 -134 2545 -119C2545 -104 2533 -92 2518 -92ZM2186 -508C2170 -508 2158 -520 2158 -535C2158 -550 2170 -563 2186 -563C2201 -563 2213 -550 2213 -535C2213 -520 2201 -508 2186 -508ZM2723 -619C2707 -619 2695 -631 2695 -646C2695 -661 2707 -674 2723 -674C2738 -674 2750 -661 2750 -646C2750 -631 2738 -619 2723 -619ZM2868 -538C2868 -520 2876 -506 2901 -506H2944C2976 -506 2994 -498 2994 -475C2994 -470 2993 -464 2991 -457L2910 -161C2883 -61 2936 15 3050 15C3127 15 3207 -19 3200 -86C3194 -144 3145 -150 3103 -132L2983 -80C2964 -72 2947 -89 2947 -109C2947 -119 2952 -127 2968 -145L3159 -363C3225 -439 3191 -524 3090 -512L3022 -504C3013 -503 2996 -503 2996 -520C2996 -530 3002 -539 3015 -543L3125 -581C3173 -598 3207 -624 3207 -680C3207 -740 3158 -775 3107 -775C3078 -775 3049 -764 3028 -740L2915 -610C2890 -581 2868 -554 2868 -538ZM3093 -658C3077 -658 3065 -670 3065 -685C3065 -700 3077 -713 3093 -713C3108 -713 3120 -700 3120 -685C3120 -670 3108 -658 3093 -658ZM3084 -393C3068 -393 3056 -405 3056 -420C3056 -435 3068 -448 3084 -448C3099 -448 3111 -435 3111 -420C3111 -405 3099 -393 3084 -393ZM3489 -654 3929 -615C4004 -608 4021 -638 4021 -670C4021 -733 3960 -774 3781 -774C3525 -774 3307 -671 3307 -489C3307 -398 3392 -350 3490 -390L3690 -472C3736 -491 3756 -454 3716 -426L3418 -219C3373 -187 3348 -151 3348 -114C3348 -14 3468 16 3601 16C3735 17 3885 -6 3943 -33C3996 -58 4024 -90 4021 -147C4018 -207 3973 -231 3887 -201L3478 -58C3429 -41 3402 -82 3402 -104C3402 -129 3410 -149 3457 -164L3847 -288C3935 -316 3949 -363 3949 -400C3949 -448 3923 -494 3847 -503L3489 -547C3428 -555 3405 -575 3405 -604C3405 -632 3431 -659 3489 -654ZM3920 -141C3935 -141 3947 -129 3947 -114C3947 -99 3935 -86 3920 -86C3904 -86 3892 -99 3892 -114C3892 -129 3904 -141 3920 -141ZM3410 -502C3425 -502 3437 -490 3437 -475C3437 -460 3425 -447 3410 -447C3394 -447 3382 -460 3382 -475C3382 -490 3394 -502 3410 -502ZM3928 -715C3943 -715 3955 -703 3955 -688C3955 -673 3943 -660 3928 -660C3912 -660 3900 -673 3900 -688C3900 -703 3912 -715 3928 -715ZM3841 -419C3856 -419 3868 -407 3868 -392C3868 -377 3856 -364 3841 -364C3825 -364 3813 -377 3813 -392C3813 -407 3825 -419 3841 -419Z"/></svg></a><p class="small">Built and played live by mcode visuals, Paris.</p></div><div><h3>Product</h3><ul><li><a href="guide/">Guide</a></li><li><a href="changelog/">Changelog</a></li><li><a href="index.html#requirements">Requirements</a></li><li><a href="index.html#buy">Buy</a></li></ul></div><div><h3>Legal</h3><ul><li><a href="eula/">EULA</a></li><li><a href="privacy/">Privacy</a></li><li><a href="terms/">Terms of sale</a></li></ul></div><div><h3>Support</h3><ul><li><a href="support/">Support</a></li><li><a href="mailto:ma.codeeee@gmail.com">ma.codeeee@gmail.com</a></li><li><a href="https://polar.sh/mcode/portal" rel="noopener">Customer portal</a></li></ul></div><p class="legal">TouchDesigner is a product of Derivative Inc.; this product is independent of it. © 2026 mcode visuals.</p></div></footer>
 </body>

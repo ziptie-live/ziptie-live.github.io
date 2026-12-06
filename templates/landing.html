@@ -6,12 +6,14 @@
       <p class="x-kick"><span class="x-dot pgm"></span>on air · ziptie for TouchDesigner 2025</p>
       <h1 id="h-hero" class="x-h">play your visuals live. one controller, the whole show.</h1>
     </div>
-    %%VIDEO%%
-    <div class="wrap x-under">
-      <p class="lead">A show system for TouchDesigner. Your scenes and effects stay nodes you open and edit; a preview / program
-        transport takes them to air, and MIDI Learn puts any of it on any knob.</p>
-      <div><div class="acts">%%BUY_BTN%%%%TRIAL_BTN%%</div>
-        <p class="req">macOS and Windows · 2 computers per licence</p></div>
+    <div class="wrap x-stage">
+      %%VIDEO%%
+      <div class="x-side">
+        <p class="lead">A show system for TouchDesigner. Your scenes and effects stay nodes you open and edit; a preview / program
+          transport takes them to air, and MIDI Learn puts any of it on any knob.</p>
+        <div class="acts">%%BUY_BTN%%%%TRIAL_BTN%%</div>
+        <p class="req">macOS and Windows · 2 computers per licence</p>
+      </div>
     </div>
   </section>
 
@@ -28,17 +30,20 @@
     <div class="wrap">
       <h2 id="h-what" class="x-h">three parts. one page.</h2>
       <p class="lead">Each part is one <code>.tox</code> in your project. Core first, then AV and MIDI. Lights comes later as its own pack.</p>
-      <div class="x-mapgrid">
-        <figure class="x-map">
-          <img src="@@R@@assets/media/map.jpg" alt="The ziptie page, PERFORM: the whole screen" width="1600" height="1000" loading="lazy">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <path class="m core" fill-rule="evenodd" d="M0 0H100V100H0Z M0 0H100V4.38H0Z M0 97.18H100V100H0Z"/>
-            <path class="m av" fill-rule="evenodd" d="M0 0H100V100H0Z M0 4.59H77.74V96.97H0Z M77.87 4.59H100V41.33H77.87Z"/>
-            <path class="m midi" fill-rule="evenodd" d="M0 0H100V100H0Z M77.87 41.44H100V96.97H77.87Z"/>
-          </svg>
-          <span class="x-lab core" style="left:1%;top:5.5%">core</span>
-          <span class="x-lab av" style="left:1%;top:6%">av</span>
-          <span class="x-lab midi" style="left:79%;top:43%">midi</span>
+      <div class="x-mapgrid" data-parts>
+        <figure class="x-map" data-part="core">
+          <img class="core" src="@@R@@assets/media/part_core.jpg" alt="Core: the PERFORM screen, top bar with tempo, lock and panic, status bar" width="1600" height="1001" loading="lazy">
+          <img class="av" src="@@R@@assets/media/part_av.jpg" alt="AV: SETUP › Visuals, scene and effect tiles, next scene on preview, parameters" width="1600" height="1001" loading="lazy">
+          <img class="midi" src="@@R@@assets/media/part_midi.jpg" alt="MIDI: the controller drawn live, MIDI links, LED palette" width="1600" height="1001" loading="lazy">
+          <i class="x-pos core" data-panel="perform core:topbar">tempo · lock · panic · blackout</i>
+          <i class="x-pos core" data-panel="perform core:statusbar">fps · gpu · ram, live</i>
+          <i class="x-pos av" data-panel="setup/visuals av:scenes">your scenes, cost in ms</i>
+          <i class="x-pos av" data-panel="setup/visuals av:scenenext">next scene on preview</i>
+          <i class="x-pos av" data-panel="setup/visuals av:params">parameters become controls</i>
+          <i class="x-pos midi" data-panel="midi midi:controller">your controller, drawn live</i>
+          <i class="x-pos midi" data-panel="midi midi:links">learn: any control, any knob</i>
+          <i class="x-pos midi" data-panel="midi midi:leds">led feedback</i>
+          <span class="x-spot" aria-hidden="true"><b></b></span>
         </figure>
         <ol class="x-parts">
           <li class="p core"><h3 class="x-h">core</h3><span class="mono">/project1/core</span>
@@ -157,3 +162,4 @@
     </div>
   </section>
 </main>
+<script src="@@R@@assets/site.js" defer></script>

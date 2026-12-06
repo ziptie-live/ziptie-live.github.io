@@ -13,9 +13,9 @@ import argparse, hashlib, html, json, re, shutil, sys
 from pathlib import Path
 
 
-def css_ver():
-    """Short hash of assets/site.css: the stylesheet link changes when the CSS does (no stale cached CSS)."""
-    return hashlib.sha1((Path(__file__).resolve().parent / "assets" / "site.css").read_bytes()).hexdigest()[:8]
+def css_ver(name="site.css"):
+    """Short hash of an asset (site.css, site.js): its link changes when the file does (no stale cached copy)."""
+    return hashlib.sha1((Path(__file__).resolve().parent / "assets" / name).read_bytes()).hexdigest()[:8]
 
 HERE = Path(__file__).resolve().parent
 LEGAL = [  # key, source file, page title, nav label
@@ -357,6 +357,7 @@ class Site:
         p = HERE / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         content = content.replace('assets/site.css">', 'assets/site.css?v=%s">' % css_ver())
+        content = content.replace('assets/site.js"', 'assets/site.js?v=%s"' % css_ver("site.js"))
         p.write_text(content, encoding="utf-8")
         if sitemap:
             self.pages.append(rel)
@@ -521,9 +522,23 @@ class Site:
                if len(c.get("packs_on", [])) > 1 else ""}
         for k, val in rep.items():
             t = t.replace(k, val)
+        t = self.part_spots(t)
         self.page("index.html", "ziptie · play your TouchDesigner visuals live from one controller",
                   "ziptie: a show system for TouchDesigner. Scenes, effects and MIDI on one preview / program transport. "
                   "From %s, perpetual licence, 14-day free trial." % (c.get("price_from") or c["price"]), t)
+
+    def part_spots(self, t):
+        """The parts' spotlight: data-panel="<page> <panel id>" -> data-r="x,y,w,h" (% of the screen) + data-c (tab
+        below the frame near the top edge, to the left near the right edge), from assets/media/parts.layouts.json =
+        the recorder's Capture stills rects, taken with the very pictures part_*.jpg are made of."""
+        lay = json.loads((HERE / "assets" / "media" / "parts.layouts.json").read_text(encoding="utf-8"))
+        W, H = lay["W"], lay["H"]
+        def one(m):
+            page, pid = m.group(2).split()
+            x, y, w, h = lay["pages"][page][pid]          # KeyError = the panel is not on that screen: fix the template
+            c = " ".join(k for k, on in (("below", y / H < .08), ("r", (x + w) / W > .85 and w / W < .5)) if on)
+            return '%sdata-r="%.2f,%.2f,%.2f,%.2f" data-c="%s">' % (m.group(1), 100 * x / W, 100 * y / H, 100 * w / W, 100 * h / H, c)
+        return re.sub(r'(<i class="x-pos [a-z]+" )data-panel="([^"]+)">', one, t)
 
     def support(self):
         c = self.cfg

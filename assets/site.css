@@ -350,50 +350,74 @@ code { color: var(--t-1); background: var(--bg-2); border: 1px solid var(--seam)
 body:has(.x-hero) { background: #000; }
 body:has(.x-hero) .head { background: rgba(0,0,0,.85); }
 .x-h { font-family: "Mattone", var(--f-disp); font-weight: 900; text-transform: lowercase; letter-spacing: -.01em; line-height: 1.06; }
-h2.x-h { font-size: clamp(2rem, 4.4vw, 3.6rem); max-width: 18ch; }
+h2.x-h { font-size: clamp(1.7rem, 2.9vw, 2.6rem); max-width: 22ch; }
 .x-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
 .x-dot.pgm { background: var(--pgm); box-shadow: 0 0 0 3px var(--pgm-bg); }
-.x-bleed { margin-top: clamp(28px, 4vw, 48px); background: #000; }
-.x-bleed video { display: block; width: 100%; height: auto; max-height: 92vh; object-fit: contain; }
+.x-bleed { max-width: var(--wrap); margin: clamp(24px, 3vw, 40px) auto 0; padding: 0 var(--gut); }   /* inside the page width, never to the borders */
+.x-bleed video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--r-3); background: #000; }
 
 /* hero */
-.x-hero { padding-top: clamp(40px, 6vw, 80px); }
+.x-hero { padding-top: clamp(32px, 4vw, 56px); }
 .x-kick { font: 13px/1.4 var(--f-num); color: var(--t-2); letter-spacing: .04em; }
-.x-hero h1 { margin-top: 18px; font-size: clamp(2.6rem, 6.6vw, 6rem); max-width: 16ch; }
-.x-under { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: start; margin-top: 32px; }
-.x-under .acts { display: flex; flex-wrap: wrap; gap: 12px; }
-.x-under .req { margin-top: 12px; font-size: 14px; color: var(--t-3); }
-@media (max-width: 899px) { .x-under { grid-template-columns: minmax(0, 1fr); } }
+.x-hero h1 { margin-top: 16px; font-size: clamp(2.2rem, 4.2vw, 4rem); max-width: 22ch; }
+/* video left, text + buy on its side; stacked under 900 px */
+.x-stage { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px clamp(28px, 3.5vw, 48px); align-items: center; margin-top: clamp(24px, 3vw, 40px); }
+.x-stage .x-bleed { max-width: none; margin: 0; padding: 0; }
+.x-side .lead { font-size: clamp(1rem, 1.25vw, 1.12rem); }
+.x-side .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.x-side .req { margin-top: 12px; font-size: 14px; color: var(--t-3); }
+@media (max-width: 899px) { .x-stage { grid-template-columns: minmax(0, 1fr); } }
 
 /* numbers */
 .x-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: clamp(64px, 8vw, 104px); }
 .x-nums div { border-top: 1px solid var(--line); padding-top: 18px; }
-.x-nums b { display: block; font: 900 clamp(3rem, 6vw, 5rem)/1 "Mattone", var(--f-disp); color: var(--t-1); }
+.x-nums b { display: block; font: 900 clamp(2.4rem, 4.2vw, 3.6rem)/1 "Mattone", var(--f-disp); color: var(--t-1); }
 .x-nums span { display: block; margin-top: 10px; font-size: 15px; color: var(--t-2); max-width: 24ch; }
 @media (max-width: 759px) { .x-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* the map: spotlight steps core -> av -> midi, 3 s each, hard on/off; hover a part to hold it */
+/* the parts: one whole screen per part (core = PERFORM, av = SETUP › Visuals, midi = MIDI), crossfade; one spotlight
+   (.x-spot) glides over 3 whole panels per part (.x-pos: data-panel = "<page> <panel id>"; build.py turns it into data-r = x,y,w,h in % from
+   assets/media/parts.layouts.json, the recorder's Capture stills rects). site.js: 1.6 s a panel, 3 panels a part; hover / focus / click holds a part (its panels keep cycling), leaving
+   carries on from it. Without JS: core shown, no spotlight, all parts readable. */
 .x-mapgrid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(24px, 4vw, 56px); margin-top: 40px; align-items: start; }
-.x-map { position: relative; margin: 0; background: #000; }
-.x-map img { display: block; width: 100%; height: auto; }
-.x-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.x-map .m { fill: rgba(0,0,0,.72); opacity: 0; }
-.x-lab { position: absolute; font: 900 15px/1 "Mattone", var(--f-disp); color: #000; background: var(--t-1); padding: 5px 8px 6px; opacity: 0; }
+.x-map { position: relative; margin: 0; background: #000; aspect-ratio: 1469 / 919; }
+.x-map img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .5s ease; }
+.x-map[data-part="core"] img.core, .x-map[data-part="av"] img.av, .x-map[data-part="midi"] img.midi { opacity: 1; }
+.x-map { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-3); }
+/* spotlight: one whole panel at a time, the rest of the screen dimmed, its name on a tab */
+.x-pos { display: none; }
+.x-spot { position: absolute; outline: 1.5px solid var(--t-1); outline-offset: -1.5px; border-radius: 3px;   /* inside the panel: frames flush with the screen edge stay whole */ box-shadow: 0 0 0 200vmax rgba(0,0,0,.6);
+  opacity: 0; pointer-events: none; transition: left .7s cubic-bezier(.65,0,.35,1), top .7s cubic-bezier(.65,0,.35,1),
+  width .7s cubic-bezier(.65,0,.35,1), height .7s cubic-bezier(.65,0,.35,1), opacity .4s ease; }
+.x-spot b { transition: opacity .25s ease; }
+.x-spot.swap b { opacity: 0; }
+.x-spot.on { opacity: 1; }
+.x-spot b { position: absolute; left: 0; bottom: 100%; white-space: nowrap; background: var(--t-1); color: #000;
+  font: 900 12px/1 "Mattone", var(--f-disp); padding: 7px 10px 6px; border-radius: 3px 3px 0 0; }
+.x-spot.below b { bottom: auto; top: 100%; border-radius: 0 0 3px 3px; }
+.x-spot.r b { left: auto; right: 0; }
 .x-parts { list-style: none; margin: 0; padding: 0; }
-.x-parts .p { padding: 18px 0 20px; border-top: 1px solid var(--line); color: var(--t-3); }
-.x-parts .p h3 { font-size: 1.7rem; color: inherit; display: inline; }
+.x-parts .p { padding: 16px 0 18px; border-top: 1px solid var(--line); color: var(--t-2); }
+.x-parts .p h3 { font-size: 1.35rem; color: inherit; display: inline; }
 .x-parts .p .mono { margin-left: 10px; font-size: 12px; color: var(--t-3); }
 .x-parts .p p { margin-top: 8px; font-size: 15px; line-height: 1.5; }
-@keyframes x-spot { 0%, 33.3% { opacity: 1; } 33.4%, 100% { opacity: 0; } }
-@keyframes x-on { 0%, 33.3% { color: var(--t-1); } 33.4%, 100% { color: var(--t-3); } }
-.x-map .m, .x-lab { animation: x-spot 9s infinite; }
-.x-parts .p:not(.soon) { animation: x-on 9s infinite; }
-.av { animation-delay: 3s !important; }  .midi { animation-delay: 6s !important; }
-.x-mapgrid:has(.p:hover) .m, .x-mapgrid:has(.p:hover) .x-lab, .x-mapgrid:has(.p:hover) .p { animation: none; }
-.x-mapgrid:has(.p.core:hover) .core:is(.m, .x-lab), .x-mapgrid:has(.p.av:hover) .av:is(.m, .x-lab), .x-mapgrid:has(.p.midi:hover) .midi:is(.m, .x-lab) { opacity: 1; }
-.x-parts .p:hover { color: var(--t-1); }
-@media (prefers-reduced-motion: reduce) { .x-map .m, .x-lab, .x-parts .p { animation: none !important; } .x-parts .p { color: var(--t-2); } }
+[data-parts].js .x-parts .p { color: var(--t-3); transition: color .3s ease; }
+[data-parts].js .x-parts .p:not(.soon) { cursor: pointer; }
+[data-parts].js .x-parts .p.on { color: var(--t-1); }
+[data-parts].js .x-parts .p { border-top-width: 2px; transition: color .3s ease, border-color .3s ease; }
+[data-parts].js .x-parts .p.on { border-top-color: var(--t-1); }
+.x-parts .p:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
 @media (max-width: 899px) { .x-mapgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 699px) { .x-spot b { font-size: 10px; padding: 5px 7px 4px; } }
+
+/* full screen: click a video (or its button) */
+.x-v { position: relative; width: fit-content; max-width: 100%; }
+.x-bleed video { cursor: zoom-in; }
+.x-fs { position: absolute; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.28); border-radius: var(--r-2); background: rgba(0,0,0,.62); color: var(--t-1);
+  font: 12px/1 var(--f-num); letter-spacing: .04em; cursor: pointer; opacity: .75; transition: opacity .2s ease; }
+.x-fs:hover, .x-fs:focus-visible, .x-v:hover .x-fs { opacity: 1; }
+.x-fs svg { width: 14px; height: 14px; }
 
 /* bands under the headline, edge to edge */
 .x-cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font: 12px/1.4 var(--f-num); color: var(--t-3); }
