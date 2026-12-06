@@ -1,68 +1,79 @@
 <main id="main">
 
-  <section class="hero" aria-labelledby="h-hero">
+  <!-- HERO -->
+  <section class="x-hero" aria-labelledby="h-hero">
     <div class="wrap">
-      <div>
-        <h1 id="h-hero">Play your TouchDesigner visuals live, from one controller.</h1>
-        <p class="lead">A show system for TouchDesigner. Your scenes and effects stay TouchDesigner nodes you open and
-          edit; a preview / program transport takes them to air, and MIDI Learn puts any of it on any knob.</p>
-        <div class="acts">
-          %%BUY_BTN%%
-          %%TRIAL_BTN%%
-        </div>
-        <p class="req">TouchDesigner 2025 · macOS and Windows · 2 computers per licence</p>
-      </div>
-      <div id="demo">
-        %%VIDEO%%
-        <div class="status" aria-hidden="true">
-          <span><span class="dot"></span>LCXL MK2 · page AV</span><span>APC mini · page AV</span><span class="r">60 / 60 fps</span>
-        </div>
-      </div>
+      <p class="x-kick"><span class="x-dot pgm"></span>on air · ziptie for TouchDesigner 2025</p>
+      <h1 id="h-hero" class="x-h">play your visuals live. one controller, the whole show.</h1>
+    </div>
+    %%VIDEO%%
+    <div class="wrap x-under">
+      <p class="lead">A show system for TouchDesigner. Your scenes and effects stay nodes you open and edit; a preview / program
+        transport takes them to air, and MIDI Learn puts any of it on any knob.</p>
+      <div><div class="acts">%%BUY_BTN%%%%TRIAL_BTN%%</div>
+        <p class="req">macOS and Windows · 2 computers per licence</p></div>
     </div>
   </section>
 
+  <!-- NUMBERS -->
+  <section class="wrap x-nums" aria-label="In numbers">
+    <div><b>0</b><span>jumps: every knob picks up where the value is</span></div>
+    <div><b>60</b><span>fps, with the cost of every scene in ms</span></div>
+    <div><b>8</b><span>MIDI links mapped in under a minute</span></div>
+    <div><b>1</b><span>.tox to drag in: Core adds the rest</span></div>
+  </section>
+
+  <!-- THE MAP = three parts -->
   <section class="sec" id="what" aria-labelledby="h-what">
     <div class="wrap">
-      <h2 id="h-what">Three parts. Drag them into any project.</h2>
-      <p class="lead">Each part is one <code>.tox</code>: Core first, then AV and MIDI. Lights (fixtures, DMX) comes later as its own pack.</p>
-      <div class="spec">
-        <div class="row">
-          <div class="nm"><h3>AV</h3><span class="mono">/project1/av</span></div>
-          <p class="say">Scenes and effects are COMPs in your project, picked up automatically and played on preview / program.</p>
-          <ul><li>T-bar, AUTO, CUT, master, fade to black</li><li>Effects on their own bus, with their own transition</li><li>Scene parameters become controls on the page</li></ul>
-        </div>
-        %%LIGHTS_ROW%%
-        <div class="row">
-          <div class="nm"><h3>MIDI</h3><span class="mono">/project1/midi</span></div>
-          <p class="say">Learn any control of the page onto any knob, fader or pad. Values pick up where they are: nothing jumps.</p>
-          <ul><li>Profiles for Launch Control XL MK2, APC mini MK1, LPD8 MK2, computer keyboard</li><li>27 more models from the open-audiovisual library, or build your own</li><li>LED feedback, focus knobs for the selected scene or look</li></ul>
-        </div>
-        <div class="row">
-          <div class="nm"><h3>Core</h3><span class="mono">/project1/core</span></div>
-          <p class="say">One page, in TouchDesigner's own window and in any browser: PERFORM to play, SETUP to prepare.</p>
-          <ul><li>Lock and panic, tap tempo, Ableton Link</li><li>Show folders and show files, crash recovery</li><li>Layouts you can edit, with Reset per screen</li></ul>
-        </div>
+      <h2 id="h-what" class="x-h">three parts. one page.</h2>
+      <p class="lead">Each part is one <code>.tox</code> in your project. Core first, then AV and MIDI. Lights comes later as its own pack.</p>
+      <div class="x-mapgrid">
+        <figure class="x-map">
+          <img src="@@R@@assets/media/map.jpg" alt="The ziptie page, PERFORM: the whole screen" width="1600" height="1000" loading="lazy">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path class="m core" fill-rule="evenodd" d="M0 0H100V100H0Z M0 0H100V4.38H0Z M0 97.18H100V100H0Z"/>
+            <path class="m av" fill-rule="evenodd" d="M0 0H100V100H0Z M0 4.59H77.74V96.97H0Z M77.87 4.59H100V41.33H77.87Z"/>
+            <path class="m midi" fill-rule="evenodd" d="M0 0H100V100H0Z M77.87 41.44H100V96.97H77.87Z"/>
+          </svg>
+          <span class="x-lab core" style="left:1%;top:5.5%">core</span>
+          <span class="x-lab av" style="left:1%;top:6%">av</span>
+          <span class="x-lab midi" style="left:79%;top:43%">midi</span>
+        </figure>
+        <ol class="x-parts">
+          <li class="p core"><h3 class="x-h">core</h3><span class="mono">/project1/core</span>
+            <p>The page itself, in TouchDesigner's window and any browser: PERFORM to play, SETUP to prepare. Lock, panic, tap tempo, Ableton Link, show files, crash recovery.</p></li>
+          <li class="p av"><h3 class="x-h">av</h3><span class="mono">/project1/av</span>
+            <p>Scenes and effects are COMPs in your project, played on preview / program: T-bar, AUTO, CUT, master, fade to black. Their parameters become controls.</p></li>
+          <li class="p midi"><h3 class="x-h">midi</h3><span class="mono">/project1/midi</span>
+            <p>Learn any control onto any knob, fader or pad; nothing jumps. LCXL MK2, APC mini, LPD8, keyboard + 27 models, or build your own.</p></li>
+          <li class="p lights soon"><h3 class="x-h">lights <span class="tag-soon">coming</span></h3><span class="mono">/project1/lights</span>
+            <p>Fixture looks on program / preview, OFL / GDTF fixtures, DMX over USB, Art-Net or sACN. Its own pack.</p></li>
+        </ol>
       </div>
     </div>
   </section>
 
+  <!-- BAND A -->
   <section class="sec" id="screen" aria-labelledby="h-screen">
-    <div class="wrap">
-      <h2 id="h-screen">The controller plays. The screen confirms.</h2>
-      <p class="lead">PERFORM shows everything on air at a glance, readable in a dark venue. You can play a whole set without touching the mouse.</p>
-      %%SCREENSHOT%%
-      <div class="cap">
-        <p><b>Visuals</b>Program, preview, T-bar; scenes and effects as tiles.</p>
-        <p><b>Parameters</b>The controls of what is on air, ready for a knob.</p>
-        <p><b>Status</b>Controllers and their pages, the last MIDI move, fps.</p>
-      </div>
-    </div>
+    <div class="wrap"><h2 id="h-screen" class="x-h">the controller plays. the screen confirms.</h2>
+      <p class="lead">Readable in a dark venue. A whole set without touching the mouse.</p></div>
+    <div class="x-bleed"><video autoplay muted loop playsinline preload="metadata" poster="@@R@@assets/media/band_play.jpg" src="@@R@@assets/media/band_play.mp4"></video></div>
+    <div class="wrap x-cap"><span>launch control xl</span><span><span class="x-dot pgm"></span>ziptie · perform, live</span></div>
+  </section>
+
+  <!-- BAND B -->
+  <section class="sec" id="controllers" aria-labelledby="h-ctl">
+    <div class="wrap"><h2 id="h-ctl" class="x-h">bring any controller.</h2>
+      <p class="lead">No profile for your box? Touch each control once: it draws itself. Name it, find its LEDs, save it in your project.</p></div>
+    <div class="x-bleed"><video autoplay muted loop playsinline preload="metadata" poster="@@R@@assets/media/band_controller.jpg" src="@@R@@assets/media/band_controller.mp4"></video></div>
+    <div class="wrap x-cap"><span>any midi controller</span><span>ziptie · setup › controllers</span></div>
   </section>
 
   <section class="sec" id="nodes" aria-labelledby="h-nodes">
     <div class="wrap split">
       <div>
-        <h2 id="h-nodes">Your show stays a TouchDesigner network.</h2>
+        <h2 id="h-nodes" class="x-h">Your show stays a TouchDesigner network.</h2>
         <p class="lead">No black box: a scene is a COMP with an <code>out1</code>, an effect a COMP with an <code>in1</code> and an <code>out1</code>. Open one mid-show and change it; the system only does the plumbing.</p>
         <p class="muted">Bring scenes you already have: drop them in <code>scenes</code>, they appear on the page.</p>
       </div>
@@ -77,7 +88,7 @@
 
   <section class="sec" id="who" aria-labelledby="h-who">
     <div class="wrap">
-      <h2 id="h-who">Made for performers who build in TouchDesigner.</h2>
+      <h2 id="h-who" class="x-h">Made for performers who build in TouchDesigner.</h2>
       <div class="two">
         <div>
           <h3>For you if</h3>
@@ -100,7 +111,7 @@
 
   <section class="sec" id="requirements" aria-labelledby="h-req">
     <div class="wrap">
-      <h2 id="h-req">Requirements</h2>
+      <h2 id="h-req" class="x-h">Requirements</h2>
       <dl class="req-t">
         <dt>TouchDesigner</dt><dd>2025 builds.</dd>
         <dt>Computer</dt><dd>macOS or Windows, any machine that runs TouchDesigner 2025 well.</dd>
@@ -112,7 +123,7 @@
 
   <section class="sec" id="install" aria-labelledby="h-install">
     <div class="wrap">
-      <h2 id="h-install">From purchase to first show in five steps.</h2>
+      <h2 id="h-install" class="x-h">From purchase to first show in five steps.</h2>
       <ol class="steps">
         <li><h3>Buy</h3><p>Checkout on Polar. The order email has an <strong>Access purchase</strong> link to your customer portal.</p></li>
         <li><h3>Download</h3><p>In the portal, download the ZIP of your pack and unzip it into a folder that stays. Your licence key is there too.</p></li>
@@ -126,7 +137,7 @@
 
   <section class="sec" id="buy" aria-labelledby="h-buy">
     <div class="wrap">
-      <h2 id="h-buy">Pick what you play.</h2>
+      <h2 id="h-buy" class="x-h">Pick what you play.</h2>
       %%PACKS%%
       <div class="price">
         <div class="a">

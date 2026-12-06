@@ -11,10 +11,11 @@ Design: the approved mock `docs/mocks/site.html` of the product repo (DESIGN §4
 | refresh guide, changelog, legal pages after the product docs changed | `python3 build.py` (reads `../ziptie_dev`; or `--source <path>`), commit, push |
 | change landing / support / thanks wording | edit `templates/*.html`, `python3 build.py` |
 | change look | `assets/site.css` |
+| change a landing video | landing = v4 reel look (2026-12-06): Mattone lowercase headlines (`.x-h`), media edge to edge (`<div class="x-bleed"><video autoplay muted loop playsinline>`), the parts map (`.x-map`: `assets/media/map.jpg` = whole PERFORM screen, spotlight rects in % of it, from the take's layouts). Clips: hero `assets/media/hero.mp4` = Remotion `SiteHero` (reels/remotion), bands = phone square + whole UI 1918 x 738; muted, < 20 MB |
 | check | `python3 check.py` (every local link, asset and #anchor resolves; lists external links) |
 
 `build.py` is Python 3 stdlib only. It rewrites the generated folders (`guide/ changelog/ eula/ privacy/ terms/ support/
-thanks/`, `index.html`, `404.html`): never edit those by hand. Sources, read only: `docs/GUIDE.md`, `CHANGELOG.md`,
+thanks/`, `index.html`, `404.html`): never edit those by hand. Every page links `assets/site.css?v=<hash of the CSS>`, so a CSS change never meets a stale cached copy. Sources, read only: `docs/GUIDE.md`, `CHANGELOG.md`,
 `docs/legal/{EULA,PRIVACY,TERMS_OF_SALE}.md` of the product repo. Author notes (DRAFT banner, `[CHECK ...]`,
 `[DECIDE ...]`, drafting notes) are stripped from the legal pages; the remaining `[PLACEHOLDERS]` show with a dashed
 underline until filled in the source. `legal_draft: true` shows the "not in force yet" note: set it to `false`
@@ -26,4 +27,4 @@ when sales start (no lawyer review: Matteo 2026-12-04). `guide_skip` leaves guid
   `portal_url` = customer portal (same as `portal_url` in the product's `core/license.json`).
 
 ## Credits
-Font Archivo (SIL Open Font License 1.1), self-hosted in `assets/fonts/` with its licence `assets/fonts/OFL.txt` (required when the font files are served). Wordmark: Pilowlava Atome (Velvetyne, SIL OFL 1.1), outlined in `assets/wordmark.svg`. Colours = the product's own tokens.
+Font Archivo (SIL Open Font License 1.1), self-hosted in `assets/fonts/` with its licence `assets/fonts/OFL.txt` (required when the font files are served). Headlines: Mattone Black (Collletttivo, SIL OFL 1.1), subset to `assets/fonts/mattone-black.woff2`, licence `assets/fonts/OFL-Mattone.txt`. Wordmark: Pilowlava Atome (Velvetyne, SIL OFL 1.1), outlined in `assets/wordmark.svg`. Colours = the product's own tokens.

@@ -9,8 +9,13 @@ sitemap.xml) next to this file. The generated HTML is committed: GitHub Pages se
 Sources read from the product repo (never written there): docs/GUIDE.md, CHANGELOG.md, docs/legal/{EULA,PRIVACY,
 TERMS_OF_SALE}.md. Store links and texts that change: site.json.
 """
-import argparse, html, json, re, shutil, sys
+import argparse, hashlib, html, json, re, shutil, sys
 from pathlib import Path
+
+
+def css_ver():
+    """Short hash of assets/site.css: the stylesheet link changes when the CSS does (no stale cached CSS)."""
+    return hashlib.sha1((Path(__file__).resolve().parent / "assets" / "site.css").read_bytes()).hexdigest()[:8]
 
 HERE = Path(__file__).resolve().parent
 LEGAL = [  # key, source file, page title, nav label
@@ -351,6 +356,7 @@ class Site:
     def write(self, rel, content, sitemap=True):
         p = HERE / rel
         p.parent.mkdir(parents=True, exist_ok=True)
+        content = content.replace('assets/site.css">', 'assets/site.css?v=%s">' % css_ver())
         p.write_text(content, encoding="utf-8")
         if sitemap:
             self.pages.append(rel)
@@ -495,14 +501,13 @@ class Site:
         if v.endswith(".mp4"):
             p = c.get("video_poster", "")
             poster = ' poster="@@R@@%s"' % esc(p) if p else ""
-            video = ('<div class="mon"><video controls playsinline preload="none"%s src="@@R@@%s"></video>'
-                     '<span class="tag pgm"><b>PGM</b> demo reel</span></div>') % (poster, esc(v))
+            video = ('<div class="x-bleed"><video autoplay muted loop playsinline preload="metadata"%s src="@@R@@%s" '
+                     'aria-label="ziptie running in TouchDesigner: scenes, effects, banks and parameters, live"></video></div>') % (poster, esc(v))
         elif v:
-            video = ('<div class="mon"><iframe src="%s" title="ziptie demo video" loading="lazy" allow="fullscreen; picture-in-picture" '
-                     'allowfullscreen></iframe><span class="tag pgm"><b>PGM</b> demo reel</span></div>') % esc(v)
+            video = ('<div class="x-bleed"><div class="x-embed"><iframe src="%s" title="ziptie demo video" loading="lazy" '
+                     'allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>') % esc(v)
         else:
-            video = ('<div class="mon"><div class="slot"><span class="note">Demo video coming soon</span></div>'
-                     '<span class="tag pgm"><b>PGM</b> demo reel</span></div>')
+            video = ""
         s = c.get("screenshot", "")
         alt = c.get("screenshot_alt") or "The PERFORM screen: program and preview, scenes and effects, parameters, status bar"
         w, h = img_size(HERE / s) if s else (1920, 1080)

@@ -344,3 +344,58 @@ code { color: var(--t-1); background: var(--bg-2); border: 1px solid var(--seam)
   .mark svg.word { width: 75px; height: 15px; }
   .head .btn.sm { padding: 0 9px; font-size: 14px; }
 }
+
+/* ---------- landing v4 (2026-12-06): reel look, Mattone headlines, media edge to edge, the map ---------- */
+@font-face { font-family: "Mattone"; src: url(fonts/mattone-black.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+body:has(.x-hero) { background: #000; }
+body:has(.x-hero) .head { background: rgba(0,0,0,.85); }
+.x-h { font-family: "Mattone", var(--f-disp); font-weight: 900; text-transform: lowercase; letter-spacing: -.01em; line-height: 1.06; }
+h2.x-h { font-size: clamp(2rem, 4.4vw, 3.6rem); max-width: 18ch; }
+.x-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+.x-dot.pgm { background: var(--pgm); box-shadow: 0 0 0 3px var(--pgm-bg); }
+.x-bleed { margin-top: clamp(28px, 4vw, 48px); background: #000; }
+.x-bleed video { display: block; width: 100%; height: auto; max-height: 92vh; object-fit: contain; }
+
+/* hero */
+.x-hero { padding-top: clamp(40px, 6vw, 80px); }
+.x-kick { font: 13px/1.4 var(--f-num); color: var(--t-2); letter-spacing: .04em; }
+.x-hero h1 { margin-top: 18px; font-size: clamp(2.6rem, 6.6vw, 6rem); max-width: 16ch; }
+.x-under { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: start; margin-top: 32px; }
+.x-under .acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.x-under .req { margin-top: 12px; font-size: 14px; color: var(--t-3); }
+@media (max-width: 899px) { .x-under { grid-template-columns: minmax(0, 1fr); } }
+
+/* numbers */
+.x-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: clamp(64px, 8vw, 104px); }
+.x-nums div { border-top: 1px solid var(--line); padding-top: 18px; }
+.x-nums b { display: block; font: 900 clamp(3rem, 6vw, 5rem)/1 "Mattone", var(--f-disp); color: var(--t-1); }
+.x-nums span { display: block; margin-top: 10px; font-size: 15px; color: var(--t-2); max-width: 24ch; }
+@media (max-width: 759px) { .x-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* the map: spotlight steps core -> av -> midi, 3 s each, hard on/off; hover a part to hold it */
+.x-mapgrid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(24px, 4vw, 56px); margin-top: 40px; align-items: start; }
+.x-map { position: relative; margin: 0; background: #000; }
+.x-map img { display: block; width: 100%; height: auto; }
+.x-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.x-map .m { fill: rgba(0,0,0,.72); opacity: 0; }
+.x-lab { position: absolute; font: 900 15px/1 "Mattone", var(--f-disp); color: #000; background: var(--t-1); padding: 5px 8px 6px; opacity: 0; }
+.x-parts { list-style: none; margin: 0; padding: 0; }
+.x-parts .p { padding: 18px 0 20px; border-top: 1px solid var(--line); color: var(--t-3); }
+.x-parts .p h3 { font-size: 1.7rem; color: inherit; display: inline; }
+.x-parts .p .mono { margin-left: 10px; font-size: 12px; color: var(--t-3); }
+.x-parts .p p { margin-top: 8px; font-size: 15px; line-height: 1.5; }
+@keyframes x-spot { 0%, 33.3% { opacity: 1; } 33.4%, 100% { opacity: 0; } }
+@keyframes x-on { 0%, 33.3% { color: var(--t-1); } 33.4%, 100% { color: var(--t-3); } }
+.x-map .m, .x-lab { animation: x-spot 9s infinite; }
+.x-parts .p:not(.soon) { animation: x-on 9s infinite; }
+.av { animation-delay: 3s !important; }  .midi { animation-delay: 6s !important; }
+.x-mapgrid:has(.p:hover) .m, .x-mapgrid:has(.p:hover) .x-lab, .x-mapgrid:has(.p:hover) .p { animation: none; }
+.x-mapgrid:has(.p.core:hover) .core:is(.m, .x-lab), .x-mapgrid:has(.p.av:hover) .av:is(.m, .x-lab), .x-mapgrid:has(.p.midi:hover) .midi:is(.m, .x-lab) { opacity: 1; }
+.x-parts .p:hover { color: var(--t-1); }
+@media (prefers-reduced-motion: reduce) { .x-map .m, .x-lab, .x-parts .p { animation: none !important; } .x-parts .p { color: var(--t-2); } }
+@media (max-width: 899px) { .x-mapgrid { grid-template-columns: minmax(0, 1fr); } }
+
+/* bands under the headline, edge to edge */
+.x-cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font: 12px/1.4 var(--f-num); color: var(--t-3); }
+.x-embed { position: relative; aspect-ratio: 16 / 9; }
+.x-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
